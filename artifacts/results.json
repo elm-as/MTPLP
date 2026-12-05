@@ -1,0 +1,282 @@
+{
+  "project": "MTPLP",
+  "dataset": {
+    "source": "freMTPL2freq + freMTPL2sev (OpenML 41214 / 41215, R package CASdatasets)",
+    "raw_policies": 678013,
+    "raw_claim_records": 26639,
+    "orphan_claim_records": 195,
+    "policies_without_amounts": 9117,
+    "claim_counts_capped": 8,
+    "exposures_capped": 1224,
+    "clean_policies": 668896,
+    "clean_claims": 26404,
+    "risk_profiles": 521969,
+    "policies_sharing_profile_pct": 37.92,
+    "train_policies": 434776,
+    "valid_policies": 100208,
+    "test_policies": 133912,
+    "test_exposure_years": 70887.0,
+    "large_claim_cap_eur": 35378.52,
+    "large_claim_load": 1.4129
+  },
+  "primary_kpis": {
+    "glm_frequency_deviance_explained_pct": 4.653,
+    "gbm_frequency_deviance_explained_pct": 6.648,
+    "glm_gini": 0.2961,
+    "gbm_gini": 0.3284,
+    "tweedie_gini": 0.3307,
+    "glm_insurer_loss_ratio_pct": 137.8,
+    "glm_insurer_market_share_pct": 41.39,
+    "gbm_insurer_loss_ratio_pct": 106.86,
+    "test_portfolio_loss_ratio_pct": 104.88
+  },
+  "frequency": [
+    {
+      "model_name": "Poisson GLM",
+      "split_name": "grouped by risk profile",
+      "test_poisson_deviance": 0.45575,
+      "deviance_explained_pct": 4.653,
+      "predicted_to_observed_claims": 1.0132,
+      "best_iteration": 0
+    },
+    {
+      "model_name": "LightGBM Poisson",
+      "split_name": "grouped by risk profile",
+      "test_poisson_deviance": 0.446211,
+      "deviance_explained_pct": 6.648,
+      "predicted_to_observed_claims": 1.0128,
+      "best_iteration": 301
+    },
+    {
+      "model_name": "Poisson GLM",
+      "split_name": "random policies",
+      "test_poisson_deviance": 0.465955,
+      "deviance_explained_pct": 4.399,
+      "predicted_to_observed_claims": 0.9785,
+      "best_iteration": 0
+    },
+    {
+      "model_name": "LightGBM Poisson",
+      "split_name": "random policies",
+      "test_poisson_deviance": 0.455915,
+      "deviance_explained_pct": 6.459,
+      "predicted_to_observed_claims": 0.9762,
+      "best_iteration": 455
+    }
+  ],
+  "severity_test_gamma_deviance": {
+    "Null (training mean)": 1.12509,
+    "Gamma GLM": 1.13464,
+    "LightGBM Gamma": 1.15053
+  },
+  "calibration_factors": {
+    "GLM (Poisson x Gamma)": 0.9518,
+    "LightGBM (Poisson x Gamma)": 1.0075,
+    "LightGBM Tweedie (direct)": 1.06
+  },
+  "tariffs": [
+    {
+      "model_name": "GLM (Poisson x Gamma)",
+      "gini": 0.2961,
+      "predicted_to_observed_losses": 0.9535,
+      "top_decile_loss_ratio_pct": 94.1,
+      "bottom_decile_loss_ratio_pct": 105.48
+    },
+    {
+      "model_name": "LightGBM (Poisson x Gamma)",
+      "gini": 0.3284,
+      "predicted_to_observed_losses": 0.9528,
+      "top_decile_loss_ratio_pct": 103.73,
+      "bottom_decile_loss_ratio_pct": 84.54
+    },
+    {
+      "model_name": "LightGBM Tweedie (direct)",
+      "gini": 0.3307,
+      "predicted_to_observed_losses": 0.9531,
+      "top_decile_loss_ratio_pct": 111.13,
+      "bottom_decile_loss_ratio_pct": 124.07
+    }
+  ],
+  "market": [
+    {
+      "insurer_tariff": "GLM (Poisson x Gamma)",
+      "competitor_tariff": "LightGBM (Poisson x Gamma)",
+      "market_share_pct": 41.39,
+      "premium_won": 4734358.0,
+      "losses_won": 6523766.0,
+      "loss_ratio_pct": 137.8
+    },
+    {
+      "insurer_tariff": "LightGBM (Poisson x Gamma)",
+      "competitor_tariff": "GLM (Poisson x Gamma)",
+      "market_share_pct": 58.61,
+      "premium_won": 5818065.0,
+      "losses_won": 6216909.0,
+      "loss_ratio_pct": 106.86
+    },
+    {
+      "insurer_tariff": "GLM (Poisson x Gamma)",
+      "competitor_tariff": "LightGBM Tweedie (direct)",
+      "market_share_pct": 46.61,
+      "premium_won": 5187545.0,
+      "losses_won": 6856964.0,
+      "loss_ratio_pct": 132.18
+    },
+    {
+      "insurer_tariff": "LightGBM Tweedie (direct)",
+      "competitor_tariff": "GLM (Poisson x Gamma)",
+      "market_share_pct": 53.39,
+      "premium_won": 5484352.0,
+      "losses_won": 5883711.0,
+      "loss_ratio_pct": 107.28
+    },
+    {
+      "insurer_tariff": "LightGBM (Poisson x Gamma)",
+      "competitor_tariff": "LightGBM Tweedie (direct)",
+      "market_share_pct": 58.84,
+      "premium_won": 6212697.0,
+      "losses_won": 6673199.0,
+      "loss_ratio_pct": 107.41
+    },
+    {
+      "insurer_tariff": "LightGBM Tweedie (direct)",
+      "competitor_tariff": "LightGBM (Poisson x Gamma)",
+      "market_share_pct": 41.16,
+      "premium_won": 5099206.0,
+      "losses_won": 6067476.0,
+      "loss_ratio_pct": 118.99
+    }
+  ],
+  "double_lift": [
+    {
+      "bin": 0,
+      "exposure": 7088.2341,
+      "glm_premium": 1754273.4967,
+      "gbm_premium": 1018339.6584,
+      "observed_losses": 1167305.9795,
+      "glm_premium_per_year": 247.4909,
+      "gbm_premium_per_year": 143.6662,
+      "observed_losses_per_year": 164.6822,
+      "gbm_to_glm_ratio": 0.5805
+    },
+    {
+      "bin": 1,
+      "exposure": 7088.5,
+      "glm_premium": 1241904.5151,
+      "gbm_premium": 907344.4664,
+      "observed_losses": 993112.7407,
+      "glm_premium_per_year": 175.1999,
+      "gbm_premium_per_year": 128.0023,
+      "observed_losses_per_year": 140.102,
+      "gbm_to_glm_ratio": 0.7306
+    },
+    {
+      "bin": 2,
+      "exposure": 7088.7571,
+      "glm_premium": 1173849.803,
+      "gbm_premium": 936914.3627,
+      "observed_losses": 988694.6863,
+      "glm_premium_per_year": 165.5932,
+      "gbm_premium_per_year": 132.1691,
+      "observed_losses_per_year": 139.4736,
+      "gbm_to_glm_ratio": 0.7982
+    },
+    {
+      "bin": 3,
+      "exposure": 7089.0324,
+      "glm_premium": 1149380.5699,
+      "gbm_premium": 985527.9441,
+      "observed_losses": 1060424.6345,
+      "glm_premium_per_year": 162.135,
+      "gbm_premium_per_year": 139.0215,
+      "observed_losses_per_year": 149.5867,
+      "gbm_to_glm_ratio": 0.8574
+    },
+    {
+      "bin": 4,
+      "exposure": 7088.5494,
+      "glm_premium": 1137231.6105,
+      "gbm_premium": 1040633.4924,
+      "observed_losses": 1071935.7402,
+      "glm_premium_per_year": 160.4322,
+      "gbm_premium_per_year": 146.8049,
+      "observed_losses_per_year": 151.2207,
+      "gbm_to_glm_ratio": 0.9151
+    },
+    {
+      "bin": 5,
+      "exposure": 7088.4408,
+      "glm_premium": 1106275.2231,
+      "gbm_premium": 1079662.5099,
+      "observed_losses": 1101177.6788,
+      "glm_premium_per_year": 156.0675,
+      "gbm_premium_per_year": 152.3131,
+      "observed_losses_per_year": 155.3484,
+      "gbm_to_glm_ratio": 0.9759
+    },
+    {
+      "bin": 6,
+      "exposure": 7089.361,
+      "glm_premium": 1114325.0436,
+      "gbm_premium": 1166486.2703,
+      "observed_losses": 1106942.5561,
+      "glm_premium_per_year": 157.1827,
+      "gbm_premium_per_year": 164.5404,
+      "observed_losses_per_year": 156.1414,
+      "gbm_to_glm_ratio": 1.0468
+    },
+    {
+      "bin": 7,
+      "exposure": 7088.3175,
+      "glm_premium": 1104228.0976,
+      "gbm_premium": 1253485.7309,
+      "observed_losses": 1255277.129,
+      "glm_premium_per_year": 155.7814,
+      "gbm_premium_per_year": 176.8383,
+      "observed_losses_per_year": 177.091,
+      "gbm_to_glm_ratio": 1.1352
+    },
+    {
+      "bin": 8,
+      "exposure": 7088.4689,
+      "glm_premium": 1090774.5146,
+      "gbm_premium": 1388041.8695,
+      "observed_losses": 1376837.4891,
+      "glm_premium_per_year": 153.8801,
+      "gbm_premium_per_year": 195.8169,
+      "observed_losses_per_year": 194.2362,
+      "gbm_to_glm_ratio": 1.2725
+    },
+    {
+      "bin": 9,
+      "exposure": 7089.323,
+      "glm_premium": 1275409.8608,
+      "gbm_premium": 2363259.2747,
+      "observed_losses": 2618966.6156,
+      "glm_premium_per_year": 179.9057,
+      "gbm_premium_per_year": 333.3547,
+      "observed_losses_per_year": 369.4241,
+      "gbm_to_glm_ratio": 1.8529
+    }
+  ],
+  "hyperparameters": {
+    "claim_count_cap": 4,
+    "exposure_cap": 1.0,
+    "test_share": 0.2,
+    "valid_share": 0.15,
+    "large_claim_quantile": 0.995,
+    "glm_alpha": 0.0001,
+    "lgbm_learning_rate": 0.03,
+    "lgbm_num_leaves": 31,
+    "lgbm_min_child_samples": 400,
+    "lgbm_max_rounds": 3000,
+    "tweedie_power": 1.6,
+    "lorenz_points": 200,
+    "seed": 42
+  },
+  "figures": [
+    "mtplp_frequency_effects.png",
+    "mtplp_lorenz_double_lift.png",
+    "mtplp_market_adverse_selection.png"
+  ]
+}
