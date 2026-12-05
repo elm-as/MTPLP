@@ -265,8 +265,8 @@ Test losses run `4.9 %` above validation, so every tariff is about `5 %` short o
 C:\Users\elmas\AppData\Local\Programs\Python\Python310\python.exe -m pip install -r requirements.txt
 
 # Download the two OpenML tables (no account needed)
-curl -L -o data/raw/freMTPL2freq.arff https://www.openml.org/data/v1/download/20649148/freMTPL2freq.arff
-curl -L -o data/raw/freMTPL2sev.arff https://www.openml.org/data/v1/download/20649149/freMTPL2sev.arff
+curl.exe -L -o data/raw/freMTPL2freq.arff https://www.openml.org/data/v1/download/20649148/freMTPL2freq.arff
+curl.exe -L -o data/raw/freMTPL2sev.arff https://www.openml.org/data/v1/download/20649149/freMTPL2sev.arff
 
 .\run.ps1
 C:\Users\elmas\AppData\Local\Programs\Python\Python310\python.exe -m pytest -v
